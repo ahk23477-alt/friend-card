@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚠️ SYSTEM ALERT ⚠️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', 'Segoe UI', monospace, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: #090d16;
+      color: #00ff88;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    .shake {
+      animation: screenShake 0.35s infinite;
+    }
+    @keyframes screenShake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-4px, 3px); }
+      50% { transform: translate(4px, -3px); }
+      75% { transform: translate(-3px, -2px); }
+      100% { transform: translate(3px, 2px); }
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid #00ff88;
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.25);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 440px;
+      padding: 26px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .danger-card {
+      border-color: #ff2a5f;
+      box-shadow: 0 0 35px rgba(255, 42, 95, 0.45);
+    }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 42, 95, 0.2);
+      border: 1px solid #ff2a5f;
+      color: #ff2a5f;
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    h1 { font-size: 1.45rem; margin-bottom: 12px; line-height: 1.4; }
+    p { font-size: 0.96rem; line-height: 1.65; color: #e2e8f0; margin-bottom: 16px; }
+    .emoji-big { font-size: 3.6rem; margin-bottom: 10px; display: inline-block; }
+    .btn {
+      background: linear-gradient(45deg, #00c853, #00e676);
+      color: #041d11;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 230, 118, 0.35);
+      margin: 6px;
+      transition: transform 0.15s;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-red {
+      background: linear-gradient(45deg, #ff1744, #ff5252);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(255, 23, 68, 0.4);
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 22px;
+      background: #1e293b;
+      border-radius: 50px;
+      overflow: hidden;
+      border: 1px solid #ff2a5f;
+      margin: 14px 0;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff2a5f, #ff9100);
+      transition: width 0.2s;
+    }
+    .log-box {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      font-size: 0.84rem;
+      color: #38bdf8;
+      min-height: 92px;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+    .roast-list {
+      background: rgba(255, 42, 95, 0.12);
+      border: 1.5px dashed #ff2a5f;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+      font-size: 0.93rem;
+      color: #fff;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .trap-zone {
+      position: relative;
+      height: 115px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    #dodgeBtn {
+      background: #475569;
+      color: #fff;
+      box-shadow: none;
+      position: relative;
+      transition: all 0.12s ease;
+    }
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <div class="card" id="mainCard">
+    <!-- SCREEN 1: BAIT -->
+    <div class="screen active" id="screen-bait">
+      <div class="badge" style="color:#00ff88; border-color:#00ff88; background:rgba(0,255,136,0.12);">🎁 FREE REWARD 🎁</div>
+      <div class="emoji-big">💸</div>
+      <h1>သင်သည် ငွေကျပ် (၁၀) သိန်း ကံထူးရှင် ဖြစ်ပါသည်!</h1>
+      <p>အောက်ပါ ခလုတ်ကို နှိပ်ပြီး <strong>KPay / WavePay</strong> ထဲသို့ ငွေသား ချက်ချင်း ထုတ်ယူပါ 🎉</p>
+      <button class="btn" onclick="startPrank()">ငွေထုတ်ယူမယ် 💰</button>
+    </div>
+
+    <!-- SCREEN 2: FAKE HACK SCANNER -->
+    <div class="screen" id="screen-scan">
+      <div class="badge">🚨 VIRUS DETECTED 🚨</div>
+      <div class="emoji-big">☠️</div>
+      <h1 style="color:#ff2a5f;">ဟားဟား မိပြီကွ! ဖုန်းထဲ ဗိုင်းရပ်စ် ဝင်သွားပြီ 😂</h1>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="pBar"></div>
+      </div>
+      <div class="log-box" id="scanLog">Initializing system scan...</div>
+    </div>
+
+    <!-- SCREEN 3: ROAST RESULT & TRAP -->
+    <div class="screen" id="screen-roast">
+      <div class="badge">📋 စစ်ဆေးတွေ့ရှိချက် အစီရင်ခံစာ</div>
+      <h1 style="color:#ffe066;">မင်းဖုန်းထဲက လျှို့ဝှက်ချက်များ 😜</h1>
+      <div class="roast-list">
+        • <strong>ဘဏ်လက်ကျန်ငွေ :</strong> ၀ ကျပ် (ငမွဲစစ်စစ် ဖြစ်ကြောင်း အတည်ပြုသည် 💸)<br>
+        • <strong>ရုပ်ရည်အဆင့် :</strong> အိပ်ရာထစ မျောက်နဲ့ ခပ်ဆင်ဆင် 🐒<br>
+        • <strong>ရည်းစားအရေအတွက် :</strong> Error 404 Not Found (FA စစ်စစ် 💔)<br>
+        • <strong>ပြန်ကောင်းမည့် နည်းလမ်း :</strong> ဒီလင့်ခ်ပို့တဲ့ ဘော်ဒါကို မုန့်ဝယ်ကျွေးမှ ဖုန်းပြန်ကောင်းပါမည် 🍜🧋
+      </div>
+      <p style="font-size:0.9rem; color:#ff9100; font-weight:bold;">မုန့်ဝယ်ကျွေးဖို့ သဘောတူပါသလား?</p>
+      <div class="trap-zone">
+        <button class="btn" onclick="acceptTreat()">ဝယ်ကျွေးပါ့မယ် 🍔</button>
+        <button class="btn" id="dodgeBtn" onmouseover="runAway()" onclick="runAway()">မဝယ်ကျွေးဘူး 😝</button>
+      </div>
+      <p id="mockMsg" style="color:#ff2a5f; font-size:0.88rem; min-height:22px; font-weight:bold;"></p>
+    </div>
+
+    <!-- SCREEN 4: FINAL LAUGH -->
+    <div class="screen" id="screen-done">
+      <div class="emoji-big">🤣</div>
+      <h1 style="color:#00ff88;">Screenshot ရိုက်ပြီး ပြန်ပို့လိုက်တော့!</h1>
+      <p>ကတိတည်ရမယ်နော် ဘော်ဒါ! မုန့်ဝယ်ကျွေးဖို့ စာရင်းထဲ မှတ်ထားလိုက်ပြီ 🍔🧋😂<br><br>
+      <small style="color:#94a3b8;">(စနောက်တာပါ ဖုန်းထဲ ဘာမှမဖြစ်ပါဘူး ဘော်ဒါ ❤️)</small></p>
+      <button class="btn btn-red" onclick="location.reload()">ထပ်စမယ် 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    function beepSound(freq = 520, duration = 180) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, duration);
+      } catch (e) {}
+    }
+
+    const scanSteps = [
+      "> ဘဏ်အကောင့် လက်ကျန်ငွေ စစ်ဆေးနေသည်... ၀ ကျပ် တွေ့ရှိ!",
+      "> Gallery ထဲက ရုပ်ဆိုးပုံများ ရှာဖွေနေသည်... ပုံ (၅၀၀) တွေ့ရှိ!",
+      "> FA ဖြစ်နေသော အချိန်ကာလ တွက်ချက်နေသည်... တစ်သက်လုံး!",
+      "> စစ်ဆေးမှု ပြီးဆုံးပါပြီ! ရလဒ် ထုတ်ပြန်နေသည်..."
+    ];
+
+    function startPrank() {
+      goScreen('screen-scan');
+      document.getElementById('mainCard').classList.add('danger-card');
+      document.body.classList.add('shake');
+      beepSound(440, 250);
+
+      let pct = 0;
+      let logIdx = 0;
+      const bar = document.getElementById('pBar');
+      const log = document.getElementById('scanLog');
+      log.innerHTML = "";
+
+      const timer = setInterval(() => {
+        pct += 5;
+        bar.style.width = pct + "%";
+        if (pct % 25 === 0 && logIdx < scanSteps.length) {
+          log.innerHTML += scanSteps[logIdx] + "<br>";
+          beepSound(600 + logIdx * 120, 140);
+          logIdx++;
+        }
+        if (pct >= 100) {
+          clearInterval(timer);
+          setTimeout(() => {
+            document.body.classList.remove('shake');
+            goScreen('screen-roast');
+          }, 700);
+        }
+      }, 150);
+    }
+
+    const mockLines = [
+      "ဟာ... နှိပ်လို့မရဘူးနော် ငမွဲလေး 😂",
+      "မပြေးနဲ့ ဝယ်ကျွေးရမှာပဲ 🍔",
+      "ခလုတ်က အလှထားတာ ဟိုဘက်ခလုတ်ပဲ နှိပ် 😝",
+      "လက်လျှော့လိုက်တော့ ဘော်ဒါ 🤣",
+      "မဝယ်ကျွေးမချင်း ဖုန်းမပိတ်ဘူးကွ 😜"
+    ];
+    let mockIdx = 0;
+
+    function runAway() {
+      beepSound(300, 100);
+      const btn = document.getElementById('dodgeBtn');
+      const x = Math.floor(Math.random() * 190) - 95;
+      const y = Math.floor(Math.random() * 130) - 65;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+      document.getElementById('mockMsg').innerText = mockLines[mockIdx % mockLines.length];
+      mockIdx++;
+    }
+
+    function acceptTreat() {
+      document.getElementById('mainCard').classList.remove('danger-card');
+      goScreen('screen-done');
+      fireConfetti();
+    }
+
+    function goScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#00e676', '#ffe066', '#ff2a5f', '#38bdf8', '#ffffff'];
+      const items = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        s: Math.random() * 3.5 + 2
+      }));
+      let f = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        items.forEach(p => {
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          p.y += p.s;
+        });
+        f++;
+        if (f < 160) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
